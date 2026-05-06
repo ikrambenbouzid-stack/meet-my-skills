@@ -1,0 +1,149 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #f5f7fa;
+    color: #333;
+}
+
+/* الشريط العلوي - دمج الشعار مع الجلد الأزرق */
+.navbar {
+    background-color: #05192d;
+    background-image: linear-gradient(rgba(5, 25, 45, 0.8), rgba(5, 25, 45, 0.8)), url('background.jpg');
+    background-size: cover;
+    background-position: center;
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    border-bottom: 2px solid #d4af37;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+}
+
+.nav-left { display: flex; align-items: center; }
+
+/* الشعار المدمج برمجياً */
+.logo-integrated {
+    width: 50px;
+    height: 50px;
+    background: url('logo.jpg') no-repeat center center;
+    background-size: contain;
+    filter: drop-shadow(0 0 5px rgba(212, 175, 55, 0.5));
+    margin-right: 15px;
+}
+
+.nav-title {
+    color: #fcf6ba;
+    font-weight: bold;
+    letter-spacing: 2px;
+    font-size: 1.2rem;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.7);
+}
+
+.search-bar {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    border-radius: 30px;
+    padding: 5px 20px;
+    display: flex;
+    align-items: center;
+    width: 450px;
+    backdrop-filter: blur(5px);
+}
+
+.search-bar i { color: #fcf6ba; margin-right: 10px; }
+.search-bar input {
+    background: none; border: none; color: white; width: 100%; outline: none; padding: 8px;
+}
+
+.nav-icon { color: #fcf6ba; margin: 0 12px; text-decoration: none; transition: 0.3s; }
+.nav-icon:hover { color: white; transform: scale(1.1); }
+
+.user-profile-nav img {
+    width: 45px; height: 45px; border-radius: 50%; border: 2px solid #d4af37;
+}
+
+/* المحتوى */
+.content { padding: 60px 8%; }
+
+.main-heading { 
+    text-align: center; 
+    color: #05192d; 
+    margin-bottom: 50px; 
+    font-size: 2.8rem; 
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 40px;
+}
+
+/* تصميم البطاقة من صورتك المرفقة */
+.skill-card {
+    background: white;
+    border-radius: 20px;
+    display: flex;
+    padding: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+    transition: 0.4s ease;
+    border: 1px solid #f0f0f0;
+}
+
+.skill-card:hover {
+    transform: translateY(-10px);
+    border-color: #d4af37;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+}
+
+.avatar-box {
+    flex: 0 0 110px;
+    height: 110px;
+    margin-right: 20px;
+}
+
+.avatar-box img {
+    width: 100%; height: 100%; border-radius: 15px; object-fit: cover;
+    background: #eee;
+}
+
+.skill-info { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+.skill-info h3 { margin: 0; color: #05192d; font-size: 1.2rem; font-weight: 700; }
+.skill-info p { color: #666; font-size: 0.9rem; margin: 10px 0; line-height: 1.5; }
+
+.card-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 15px; }
+
+.view-btn {
+    background: #05192d;
+    color: #fcf6ba;
+    border: 1px solid #d4af37;
+    padding: 8px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.view-btn:hover { background: #d4af37; color: #05192d; }
+
+.tag {
+    background: #fff9db;
+    color: #856404;
+    padding: 5px 12px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    border: 1px solid #ffe066;
+}
+
+/* موبايل */
+@media (max-width: 768px) {
+    .search-bar { display: none; }
+    .skills-grid { grid-template-columns: 1fr; }
+}

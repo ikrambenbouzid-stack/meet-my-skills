@@ -1,0 +1,337 @@
+[
+  {
+    "id": 1,
+    "email": "user@example.com",
+    "password": "123456"
+  },
+  {
+    "id": 2,
+    "email": "nouha.mellak@etu.univ-batna2.dz",
+    "password": "12345"
+  },
+  {
+    "id": 3,
+    "email": "mayssoun26@gmail.com",
+    "password": "younes26"
+  },
+  {
+    "id": 4,
+    "email": "dirassacompt@gmail.com",
+    "password": "12345"
+  },
+  {
+    "id": 5,
+    "email": "nouhanouhanouha@gmail .com",
+    "password": "12345"
+  },
+  {
+    "id": 6,
+    "email": "nouhanouha@gmail.com",
+    "password": "12345"
+  },
+  {
+    "id": 7,
+    "email": "abigail.martin28@example.com",
+    "password": "123456"
+  },
+  {
+    "id": 8,
+    "email": "sophia.garcia10@example.com",
+    "password": "123456"
+  },
+  {
+    "id": 9,
+    "email": "benjamin.miller89@example.com",
+    "password": "123456"
+  },
+  {
+    "id": 10,
+    "email": "mia.jackson57@example.com",
+    "password": "123456"
+  },
+  {
+    "id": 11,
+    "email": "james.walker19@example.com",
+    "password": "123456"
+  },
+  {
+    "id": 12,
+    "email": "madison.martinez42@example.com",
+    "password": "123456"
+  },
+  {
+    "id": 13,
+    "email": "alexander.brown94@example.com",
+    "password": "123456"
+  },
+  {
+    "id": 14,
+    "email": "noah.white14@example.com",
+    "password": "123456"
+  },
+  {
+    "id": 15,
+    "email": "sophia.davis15@example.com",
+    "password": "123456"
+  },
+  {
+    "id": 16,
+    "email": "christopher.thomas12@example.com",
+    "password": "123456"
+  },
+  {
+    "id": 17,
+    "email": "ava.white51@example.com",
+    "password": "123456"
+  },
+  {
+    "id": 18,
+    "email": "noah.lewis41@example.com",
+    "password": "123456"
+  },
+  {
+    "id": 19,
+    "email": "olivia.smith59@example.com",
+    "password": "123456"
+  },
+  {
+    "id": 20,
+    "email": "sofia.johnson67@example.com",
+    "password": "123456"
+  },
+  {
+    "id": 21,
+    "email": "samuel.brown41@example.com",
+    "password": "123456"
+  },
+  {
+    "id": 22,
+    "email": "sophia.miller75@example.com",
+    "password": "123456"
+  },
+  {
+    "id": 23,
+    "email": "abigail.lewis24@example.com",
+    "password": "123456"
+  },
+  {
+    "id": 24,
+    "email": "michael.martin72@example.com",
+    "password": "123456"
+  },
+  {
+    "id": 25,
+    "email": "elizabeth.white54@example.com",
+    "password": "123456"
+  },
+  {
+    "id": 26,
+    "email": "samuel.smith86@example.com",
+    "password": "123456"
+  },
+  {
+    "id": 27,
+    "email": "olivia.miller1@example.com",
+    "password": "123456"
+  },
+  {
+    "id": 28,
+    "email": "amelia.lee39@example.com",
+    "password": "123456"
+  },
+  {
+    "id": 29,
+    "email": "sophia.jackson12@example.com",
+    "password": "123456"
+  },
+  {
+    "id": 30,
+    "email": "david.davis86@example.com",
+    "password": "123456"
+  },
+  {
+    "id": 31,
+    "email": "ava.robinson29@example.com",
+    "password": "123456"
+  },
+  {
+    "id": 32,
+    "email": "noah.martin97@example.com",
+    "password": "123456"
+  },
+  {
+    "id": 33,
+    "email": "ethan.garcia6@example.com",
+    "password": "123456"
+  },
+  {
+    "id": 34,
+    "email": "emily.taylor49@example.com",
+    "password": "123456"
+  },
+  {
+    "id": 35,
+    "email": "john.johnson75@example.com",
+    "password": "123456"
+  },
+  {
+    "id": 36,
+    "email": "ethan.smith67@example.com",
+    "password": "123456"
+  },
+  {
+    "id": 37,
+    "email": "christopher.moore79@example.com",
+    "password": "123456"
+  },
+  {
+    "id": 38,
+    "email": "madison.white85@example.com",
+    "password": "123456"
+  },
+  {
+    "id": 39,
+    "email": "charlotte.jones89@example.com",
+    "password": "123456"
+  },
+  {
+    "id": 40,
+    "email": "samuel.harris61@example.com",
+    "password": "123456"
+  },
+  {
+    "id": 41,
+    "email": "mia.martinez28@example.com",
+    "password": "123456"
+  },
+  {
+    "id": 42,
+    "email": "matthew.clark74@example.com",
+    "password": "123456"
+  },
+  {
+    "id": 43,
+    "email": "mia.martin16@example.com",
+    "password": "123456"
+  },
+  {
+    "id": 44,
+    "email": "joseph.miller78@example.com",
+    "password": "123456"
+  },
+  {
+    "id": 45,
+    "email": "sophia.brown31@example.com",
+    "password": "123456"
+  },
+  {
+    "id": 46,
+    "email": "abigail.anderson55@example.com",
+    "password": "123456"
+  },
+  {
+    "id": 47,
+    "email": "ella.robinson0@example.com",
+    "password": "123456"
+  },
+  {
+    "id": 48,
+    "email": "evelyn.lee66@example.com",
+    "password": "123456"
+  },
+  {
+    "id": 49,
+    "email": "joseph.davis2@example.com",
+    "password": "123456"
+  },
+  {
+    "id": 50,
+    "email": "mia.martin96@example.com",
+    "password": "123456"
+  },
+  {
+    "id": 51,
+    "email": "matthew.taylor28@example.com",
+    "password": "123456"
+  },
+  {
+    "id": 52,
+    "email": "sofia.anderson77@example.com",
+    "password": "123456"
+  },
+  {
+    "id": 53,
+    "email": "evelyn.williams36@example.com",
+    "password": "123456"
+  },
+  {
+    "id": 54,
+    "email": "abigail.lewis29@example.com",
+    "password": "123456"
+  },
+  {
+    "id": 55,
+    "email": "madison.rodriguez12@example.com",
+    "password": "123456"
+  },
+  {
+    "id": 56,
+    "email": "alexander.martinez23@example.com",
+    "password": "123456"
+  },
+  {
+    "id": 57,
+    "email": "michael.brown53@example.com",
+    "password": "123456"
+  },
+  {
+    "id": 58,
+    "email": "elizabeth.lewis24@example.com",
+    "password": "123456"
+  },
+  {
+    "id": 59,
+    "email": "elizabeth.walker28@example.com",
+    "password": "123456"
+  },
+  {
+    "id": 60,
+    "email": "harper.smith59@example.com",
+    "password": "123456"
+  },
+  {
+    "id": 61,
+    "email": "sofia.robinson69@example.com",
+    "password": "123456"
+  },
+  {
+    "id": 62,
+    "email": "harper.davis99@example.com",
+    "password": "123456"
+  },
+  {
+    "id": 63,
+    "email": "evelyn.davis75@example.com",
+    "password": "123456"
+  },
+  {
+    "id": 64,
+    "email": "jonathan.robinson71@example.com",
+    "password": "123456"
+  },
+  {
+    "id": 65,
+    "email": "joseph.brown12@example.com",
+    "password": "123456"
+  },
+  {
+    "id": 66,
+    "email": "andrew.lewis92@example.com",
+    "password": "123456"
+  },
+  {
+    "id": 67,
+    "email": "ademmahamdi@gmail.com",
+    "password": "123456"
+  }
+]

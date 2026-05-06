@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Portfolio | Meet My Skills</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #05192d;
+            --gold: #d4af37;
+            --glass: rgba(255, 255, 255, 0.03);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--navy);
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Navigation */
+        .nav-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .back-link {
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .logout-btn {
+            background: #e53e3e;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        /* Profile Card */
+        .profile-card {
+            background: var(--glass);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 24px;
+            padding: 40px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(12px);
+        }
+
+        .user-profile {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .avatar-box {
+            position: relative;
+            width: 150px;
+            height: 150px;
+        }
+
+        .avatar-box img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--gold);
+        }
+
+        .cam-btn {
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+            background: var(--gold);
+            border-radius: 50%;
+            padding: 8px;
+            cursor: pointer;
+            display: flex;
+        }
+
+        .user-info {
+            flex: 1;
+        }
+
+        .edit-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .edit-row h1 {
+            font-size: 28px;
+            color: var(--gold);
+        }
+
+        .edit-row p {
+            font-size: 18px;
+            color: #ccc;
+        }
+
+        .edit-icon {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--gold);
+        }
+
+        .book-btn {
+            background: linear-gradient(135deg, #bf953f, #fcf6ba, #b8860b);
+            color: var(--navy);
+            border: none;
+            padding: 15px 30px;
+            border-radius: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Skills Section */
+        .skills-area {
+            background: var(--glass);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 24px;
+            padding: 30px;
+        }
+
+        .title {
+            color: var(--gold);
+            margin-bottom: 25px;
+            border-left: 4px solid var(--gold);
+            padding-left: 15px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-item {
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            padding: 15px;
+            transition: transform 0.3s;
+            border: 1px solid rgba(212, 175, 55, 0.15);
+        }
+
+        .skill-item:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .card-header h4 {
+            color: white;
+        }
+
+        .price-tag {
+            background: var(--gold);
+            color: var(--navy);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .add-skill-card {
+            text-align: center;
+            border: 2px dashed rgba(212, 175, 55, 0.4);
+            background: transparent;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 120px;
+        }
+
+        .add-skill-card:hover {
+            border-color: var(--gold);
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        .plus-circle {
+            background: var(--gold);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+
+        .plus-circle i {
+            color: var(--navy);
+        }
+
+        /* Modals */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(8px);
+        }
+
+        .modal-box {
+            background: #1a2a3a;
+            padding: 30px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 400px;
+            border: 1px solid var(--gold);
+        }
+
+        .modal-box h3 {
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        .modal-box input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #444;
+            background: var(--navy);
+            color: white;
+        }
+
+        .modal-confirm {
+            background: var(--gold);
+            color: var(--navy);
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            width: 100%;
+            margin-top: 10px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .modal-close {
+            background: #444;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            width: 100%;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+
+        .visitor-message {
+            background: rgba(212, 175, 55, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .save-success {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #4caf50;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            display: none;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <nav class="nav-bar">
+            <a href="main.html" class="back-link"><i class="material-icons">arrow_back</i> Explorer</a>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </nav>
+
+        <section class="profile-card">
+            <div class="user-profile">
+                <div class="avatar-box">
+                    <img src="avatar_user.jpg" id="userImg">
+                    <label for="fileInp" class="cam-btn" id="ownerCam"><i class="material-icons">camera_alt</i></label>
+                    <input type="file" id="fileInp" hidden accept="image/*" onchange="uploadImage(event)">
+                </div>
+                <div class="user-info">
+                    <div class="edit-row">
+                        <h1 id="uName">Loading...</h1>
+                        <button class="edit-icon" id="btnName" onclick="changeTxt('uName', 'Name')"><i class="material-icons">edit</i></button>
+                    </div>
+                    <div class="edit-row">
+                        <p id="uBio">Loading...</p>
+                        <button class="edit-icon" id="btnBio" onclick="changeTxt('uBio', 'Bio')"><i class="material-icons">edit</i></button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="visitorActions" style="display:none;">
+                <button class="book-btn" onclick="openMdl('bookingModal')">
+                    <span>Book Now</span>
+                    <i class="material-icons">verified</i>
+                </button>
+            </div>
+            <div id="ownerActions">
+                <div class="visitor-message">✨ This is YOUR profile. Edit your info above!</div>
+            </div>
+        </section>
+
+        <section class="skills-area">
+            <h2 class="title">My Expertise</h2>
+            <div class="skills-grid" id="skillsGrid">
+                <div class="skill-item add-skill-card" id="addBtnOwner" onclick="openMdl('addModal')">
+                    <div class="plus-circle"><i class="material-icons">add</i></div>
+                    <span>Add New Skill</span>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="addModal" class="modal-overlay">
+        <div class="modal-box">
+            <h3>New Professional Skill</h3>
+            <input type="text" id="skName" placeholder="Skill Title">
+            <input type="number" id="skPrice" placeholder="Price ($/hr)">
+            <button class="modal-confirm" onclick="saveSkill()">Publish Skill</button>
+            <button class="modal-close" onclick="closeMdl('addModal')">Cancel</button>
+        </div>
+    </div>
+
+    <div id="bookingModal" class="modal-overlay">
+        <div class="modal-box">
+            <h3>Reserve Service</h3>
+            <p id="targetSk" style="color:#d4af37; font-weight:bold;"></p>
+            <input type="text" id="bookingName" placeholder="Full Name">
+            <input type="email" id="bookingEmail" placeholder="Email Address">
+            <button class="modal-confirm" onclick="completeBooking()">Confirm & Pay</button>
+            <button class="modal-close" onclick="closeMdl('bookingModal')">Cancel</button>
+        </div>
+    </div>
+
+    <div id="saveSuccess" class="save-success">✓ Saved!</div>
+
+    <script>
+        const loggedInUserId = localStorage.getItem('userId');
+        const isLoggedIn = localStorage.getItem('isLoggedIn');
+        
+        if (!isLoggedIn || isLoggedIn !== 'true') {
+            alert('Please login first');
+            window.location.href = 'auth.html';
+        }
+
+        // Check if viewing someone else's profile
+        const urlParams = new URLSearchParams(window.location.search);
+        const viewedUserId = urlParams.get('userId');
+        const isOwner = !viewedUserId || viewedUserId == loggedInUserId;
+        const profileUserId = isOwner ? loggedInUserId : viewedUserId;
+
+        let currentSkills = [];
+
+        // ========== LOAD PROFILE ==========
+        async function loadProfile() {
+            try {
+                const response = await fetch(`http://localhost:3001/profile/${profileUserId}`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    const profile = data.profile;
+                    document.getElementById('uName').innerText = profile.fullName || 'Creative Talent';
+                    document.getElementById('uBio').innerText = profile.bio || 'Professional at Meet My Skills';
+                    
+                    if (profile.profilePicture && profile.profilePicture !== "") {
+                        document.getElementById('userImg').src = profile.profilePicture;
+                    }
+                    
+                    currentSkills = profile.skills || [];
+                    displaySkills(currentSkills);
+                    
+                    // Set UI based on owner vs visitor
+                    if (!isOwner) {
+                        document.getElementById('ownerCam').style.display = 'none';
+                        document.getElementById('btnName').style.display = 'none';
+                        document.getElementById('btnBio').style.display = 'none';
+                        document.getElementById('addBtnOwner').style.display = 'none';
+                        document.getElementById('ownerActions').style.display = 'none';
+                        document.getElementById('visitorActions').style.display = 'block';
+                    } else {
+                        document.getElementById('ownerCam').style.display = 'flex';
+                        document.getElementById('btnName').style.display = 'flex';
+                        document.getElementById('btnBio').style.display = 'flex';
+                        document.getElementById('addBtnOwner').style.display = 'flex';
+                        document.getElementById('ownerActions').style.display = 'block';
+                        document.getElementById('visitorActions').style.display = 'none';
+                    }
+                }
+            } catch (error) {
+                console.error('Error loading profile:', error);
+            }
+        }
+
+        // ========== DISPLAY SKILLS ==========
+        function displaySkills(skills) {
+            const grid = document.getElementById('skillsGrid');
+            const addButton = document.querySelector('.add-skill-card');
+            
+            // Remove all existing skill cards (but keep add button)
+            const existingSkills = document.querySelectorAll('.skill-item:not(.add-skill-card)');
+            existingSkills.forEach(skill => skill.remove());
+            
+            if (skills && skills.length > 0) {
+                skills.forEach(skill => {
+                    const skillName = typeof skill === 'object' ? skill.name || skill : skill;
+                    addSkillCard(skillName, '50');
+                });
+            }
+        }
+
+        // ========== ADD SKILL CARD TO UI ==========
+        function addSkillCard(name, price) {
+            const grid = document.getElementById('skillsGrid');
+            const addButton = document.querySelector('.add-skill-card');
+            
+            const div = document.createElement('div');
+            div.className = 'skill-item';
+            div.innerHTML = `
+                <div class="card-header">
+                    <h4>${escapeHtml(name)}</h4>
+                    <span class="price-tag">$${price}/hr</span>
+                </div>
+                <p>Premium Certified Expertise</p>
+            `;
+            grid.insertBefore(div, addButton);
+        }
+
+        // ========== SAVE PROFILE TO BACKEND ==========
+        async function saveProfileToBackend(updates) {
+            try {
+                const response = await fetch(`http://localhost:3001/profile/${loggedInUserId}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(updates)
+                });
+                const data = await response.json();
+                if (data.success) {
+                    showSuccess();
+                    return true;
+                }
+            } catch (error) {
+                console.error('Error saving:', error);
+            }
+            return false;
+        }
+
+        // ========== EDIT TEXT ==========
+        async function changeTxt(id, type) {
+            const currentText = document.getElementById(id).innerText;
+            const val = prompt("Update " + type, currentText);
+            if (val && val !== currentText) {
+                document.getElementById(id).innerText = val;
+                const updates = {};
+                if (id === 'uName') updates.fullName = val;
+                if (id === 'uBio') updates.bio = val;
+                await saveProfileToBackend(updates);
+            }
+        }
+
+        // ========== UPLOAD IMAGE ==========
+        function uploadImage(event) {
+            const reader = new FileReader();
+            reader.onload = async function(e) {
+                const imageData = e.target.result;
+                document.getElementById('userImg').src = imageData;
+                await saveProfileToBackend({ profilePicture: imageData });
+            };
+            reader.readAsDataURL(event.target.files[0]);
+        }
+
+        // ========== SAVE SKILL ==========
+        async function saveSkill() {
+            const skillName = document.getElementById('skName').value;
+            const skillPrice = document.getElementById('skPrice').value;
+            
+            if (skillName && skillPrice) {
+                const newSkills = [...currentSkills, skillName];
+                await saveProfileToBackend({ skills: newSkills });
+                currentSkills = newSkills;
+                addSkillCard(skillName, skillPrice);
+                closeMdl('addModal');
+                document.getElementById('skName').value = '';
+                document.getElementById('skPrice').value = '';
+                showSuccess();
+            } else {
+                alert('Please fill both fields');
+            }
+        }
+
+        // ========== BOOKING ==========
+        function completeBooking() {
+            const name = document.getElementById('bookingName').value;
+            const email = document.getElementById('bookingEmail').value;
+            if (!name || !email) {
+                alert('Please fill all fields');
+                return;
+            }
+            alert(`✅ Booking confirmed! ${name}, you will receive details at ${email}`);
+            closeMdl('bookingModal');
+            document.getElementById('bookingName').value = '';
+            document.getElementById('bookingEmail').value = '';
+        }
+
+        // ========== MODAL FUNCTIONS ==========
+        function openMdl(id) { 
+            if (id === 'bookingModal') {
+                const userName = document.getElementById('uName').innerText;
+                document.getElementById('targetSk').innerHTML = `${userName} - Professional Services`;
+            }
+            document.getElementById(id).style.display = 'flex'; 
+        }
+        
+        function closeMdl(id) { document.getElementById(id).style.display = 'none'; }
+        
+        function showSuccess() {
+            const msg = document.getElementById('saveSuccess');
+            msg.style.display = 'block';
+            setTimeout(() => msg.style.display = 'none', 2000);
+        }
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            return text.replace(/[&<>]/g, function(m) {
+                if (m === '&') return '&amp;';
+                if (m === '<') return '&lt;';
+                if (m === '>') return '&gt;';
+                return m;
+            });
+        }
+
+        function logout() {
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('userId');
+            localStorage.removeItem('userEmail');
+            window.location.href = 'auth.html';
+        }
+
+        // Load page
+        loadProfile();
+    </script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Generate Random Profiles</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #05192d, #1a3a5c);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            padding: 20px;
+        }
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 500px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        h1 {
+            color: #05192d;
+            margin-bottom: 10px;
+        }
+        p {
+            color: #666;
+            margin-bottom: 30px;
+        }
+        button {
+            background: #d4af37;
+            color: #05192d;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            margin: 10px;
+        }
+        button:hover {
+            background: #c5a028;
+            transform: scale(1.02);
+        }
+        .result {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f0f0f0;
+            border-radius: 10px;
+            display: none;
+        }
+        .loading {
+            display: none;
+            margin-top: 20px;
+            color: #d4af37;
+        }
+        .success {
+            color: green;
+        }
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>🎲 Generate Random Profiles</h1>
+        <p>This will create realistic professional profiles in your database.<br>
+        All profiles will be clickable and show real information!</p>
+        
+        <button onclick="generateProfiles(5)">➕ Generate 5 Profiles</button>
+        <button onclick="generateProfiles(10)">✨ Generate 10 Profiles</button>
+        <button onclick="generateProfiles(20)">🚀 Generate 20 Profiles</button>
+        
+        <div class="loading" id="loading">
+            ⏳ Generating profiles...
+        </div>
+        <div class="result" id="result"></div>
+        
+        <hr style="margin: 30px 0 20px;">
+        <button onclick="window.location.href='main.html'" style="background: #05192d; color: white;">
+            → Go to Main Page
+        </button>
+    </div>
+
+    <script>
+        async function generateProfiles(count) {
+            const loading = document.getElementById('loading');
+            const result = document.getElementById('result');
+            
+            loading.style.display = 'block';
+            result.style.display = 'none';
+            
+            try {
+                const response = await fetch('http://localhost:3001/generate-profiles', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ count: count })
+                });
+                
+                const data = await response.json();
+                
+                loading.style.display = 'none';
+                result.style.display = 'block';
+                
+                if (data.success) {
+                    result.innerHTML = `<div class="success">✅ ${data.message}</div>
+                                       <div style="margin-top:10px;">Total users in database: ${data.totalUsers}</div>
+                                       <div style="margin-top:15px;">
+                                           <a href="main.html" style="color:#d4af37;">Click here to see them on main page →</a>
+                                       </div>`;
+                } else {
+                    result.innerHTML = `<div class="error">❌ Error: ${data.error}</div>`;
+                }
+            } catch (error) {
+                loading.style.display = 'none';
+                result.style.display = 'block';
+                result.innerHTML = `<div class="error">❌ Cannot connect to server. Make sure backend is running.</div>`;
+            }
+        }
+    </script>
+</body>
+</html>
